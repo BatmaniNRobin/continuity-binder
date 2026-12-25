@@ -1,0 +1,18 @@
+services:
+  continuity-binder:
+    build: .
+    image: continuity-binder:local
+    ports:
+      - "127.0.0.1:3002:3000"
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3002}
+      DATABASE_FILE: continuity-binder.db
+      NTFY_BASE_URL: ${NTFY_BASE_URL:-https://ntfy.sh}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+    volumes:
+      - continuity-binder-data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  continuity-binder-data:
